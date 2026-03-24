@@ -1,0 +1,26 @@
+
+## 2026-03-25 - Task: 添加批量处理支持（Task 23）
+
+### What was done:
+- 修改了 --input 参数支持目录路径（自动检测是文件还是目录）
+- 实现了批量处理逻辑：读取目录下所有 .csv 文件
+- 输出时在 output 目录生成对应报告（每个 CSV 对应一个报告文件）
+- 添加批量处理进度显示（分隔线、文件计数器、进度指示）
+- 添加汇总报告（batch-summary.md/json）：包含处理统计、风险概览、文件详情列表、风险清单
+- 支持 JSON 和 Markdown 两种输出格式
+- 添加了辅助函数：getInputType、getCSVFiles、ensureOutputDir、generateBatchSummaryReport
+- 重构了主流程：提取 processSingleFile 函数用于单文件和批量处理
+- 更新了 CLI 帮助文本，说明 --input 可以是文件或目录
+
+### Testing:
+- npm run build: TypeScript 编译成功，无错误
+- npm run lint: ESLint 检查通过（0 errors, 59 warnings，都是风格建议）
+- 批量处理测试：成功处理 data/ 目录下 3 个 CSV 文件
+- 单文件模式测试：--input data/sample-normal.csv 仍然正常工作
+- JSON 格式测试：--format json 批量输出成功
+- 汇总报告生成：batch-summary.md 包含完整统计信息
+
+### Notes:
+- Task 23 已完成
+- 批量处理功能已完整实现
+- 下一个任务：添加JSON输出格式（Task 24）
